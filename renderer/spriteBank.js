@@ -123,8 +123,11 @@ class SpriteBank {
 
     ctx.clearRect(0, 0, size, size);
     ctx.save();
-    ctx.translate(key.flipped ? size : 0, size);
-    ctx.scale(key.flipped ? -1 : 1, -1);
+    // Mac uses scale(y: -1) because Core Graphics is Y-up. Canvas is already Y-down.
+    if (key.flipped) {
+      ctx.translate(size, 0);
+      ctx.scale(-1, 1);
+    }
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
     ctx.drawImage(sheet, col * side, row * side, side, side, 0, 0, size, size);
