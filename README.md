@@ -25,7 +25,7 @@ These steps are written for people who do not code. You only need to download an
 
 1. Open your web browser and go to: **https://github.com/amrsorne/Mona-windows/releases**
 2. Click the latest release (the newest title at the top).
-3. Under **Assets**, download **`Mona 5.0.0.exe`** (portable; no installer needed). If an installer is also listed, you can use that for a Start menu shortcut.
+3. Under **Assets**, download the portable **`Mona X.Y.Z.exe`** (numbers match the release version). If an installer is also listed, you can use that for a Start menu shortcut.
 4. If Windows shows **“Windows protected your PC”** (SmartScreen):
    - Click **More info**
    - Then click **Run anyway**
@@ -84,6 +84,23 @@ Mona runs on your PC. She reads pointer position and mouse button state to anima
 - Windows port: [amrsorne/Mona-windows](https://github.com/amrsorne/Mona-windows)
 
 This port is released under the MIT License (`LICENSE`). Mona’s graphics and sounds remain part of the upstream Mona project; please respect the original author’s terms when redistributing assets.
+
+## Publishing a release (repo owner)
+
+Releases are **automated** when you push a version tag. You do not need to run `electron-builder` on your PC unless you want to test locally.
+
+1. Bump `"version"` in `package.json` (for example `5.0.2`).
+2. Commit and push to `main`.
+3. Create and push a matching tag (the `v` prefix is required):
+
+   ```powershell
+   git tag v5.0.2
+   git push origin v5.0.2
+   ```
+
+4. GitHub Actions (`.github/workflows/release.yml`) builds the Windows portable `.exe` and attaches it to a new [GitHub Release](https://github.com/amrsorne/Mona-windows/releases).
+
+To smoke-test before tagging: `npm run pack` (output in `release/`).
 
 ## Troubleshooting
 

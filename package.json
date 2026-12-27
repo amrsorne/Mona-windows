@@ -1,7 +1,7 @@
 {
   "name": "mona-windows",
   "productName": "Mona",
-  "version": "5.0.0",
+  "version": "5.0.1",
   "description": "Mona desktop cat for Windows — port of the macOS companion app",
   "author": "Amr Sorne",
   "license": "MIT",
