@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'" />
+    <title>Mona Settings</title>
+    <style>
+      :root {
+        font-family: "Segoe UI", system-ui, sans-serif;
+        color: #2b211f;
+        background: #fff9f4;
+      }
+      body {
+        margin: 24px;
+        line-height: 1.5;
+      }
+      h1 {
+        font-size: 1.35rem;
+        margin: 0 0 8px;
+      }
+      p.note {
+        color: #5c4a45;
+        font-size: 0.92rem;
+        margin-top: 0;
+      }
+      label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 14px 0;
+        gap: 12px;
+      }
+      input[type="range"] {
+        width: 160px;
+      }
+      input[type="text"],
+      select {
+        width: 160px;
+        padding: 6px 8px;
+        border-radius: 6px;
+        border: 1px solid #d9c8bc;
+      }
+      .actions {
+        margin-top: 24px;
+        display: flex;
+        gap: 12px;
+      }
+      button {
+        padding: 8px 14px;
+        border-radius: 8px;
+        border: none;
+        background: #e8874b;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button.secondary {
+        background: #f0e4db;
+        color: #2b211f;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Mona</h1>
+    <p class="note">Your desktop cat. She runs from the system tray (near the clock).</p>
+
+    <label>
+      Name
+      <input type="text" id="title" maxlength="16" />
+    </label>
+    <label>
+      Size
+      <input type="range" id="size" min="42" max="128" step="1" />
+      <span id="sizeLabel"></span>
+    </label>
+    <label>
+      <span>Show Mona on desktop</span>
+      <input type="checkbox" id="enabled" />
+    </label>
+    <label>
+      <span>Automatic bed rest</span>
+      <input type="checkbox" id="autoRest" />
+    </label>
+    <label>
+      Nap timer
+      <select id="nap">
+        <option value="-1">Automatic (like Mac)</option>
+        <option value="0">No naps</option>
+        <option value="30">30 seconds</option>
+        <option value="120">2 minutes</option>
+        <option value="300">5 minutes</option>
+      </select>
+    </label>
+
+    <div class="actions">
+      <button type="button" id="save">Save</button>
+      <button type="button" class="secondary" id="help">Install help</button>
+    </div>
+    <script src="settings.js"></script>
+  </body>
+</html>
