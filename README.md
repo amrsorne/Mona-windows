@@ -25,7 +25,7 @@ These steps are written for people who do not code. You only need to download an
 
 1. Open your web browser and go to: **https://github.com/amrsorne/Mona-windows/releases**
 2. Click the latest release (the newest title at the top).
-3. Under **Assets**, download **`Mona-5.0.0-portable.exe`** (or the installer `.exe` if you prefer a Start menu shortcut).
+3. Under **Assets**, download **`Mona 5.0.0.exe`** (portable; no installer needed). If an installer is also listed, you can use that for a Start menu shortcut.
 4. If Windows shows **“Windows protected your PC”** (SmartScreen):
    - Click **More info**
    - Then click **Run anyway**
