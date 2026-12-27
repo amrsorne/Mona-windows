@@ -9,21 +9,29 @@ permissions:
   contents: write
 
 jobs:
-  windows:
+  native:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v4
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
         with:
-          node-version: "22"
-          cache: npm
+          workspaces: native
 
-      - run: npm ci
-      - run: npm run pack
+      - name: Build Mona
+        working-directory: native
+        run: cargo build --release --bin mona
 
-      - name: Upload to GitHub Release
-        uses: softprops/action-gh-release@v2
+      - name: Name the portable build
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force release | Out-Null
+          $version = "${{ github.ref_name }}".TrimStart("v")
+          Copy-Item native/target/release/mona.exe "release/Mona-$version.exe"
+
+      - uses: softprops/action-gh-release@v2
         with:
           files: release/*.exe
           generate_release_notes: true

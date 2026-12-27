@@ -1,114 +1,117 @@
 # Mona for Windows
 
-Mona is a small desktop cat that chases your cursor, enjoys a gentle scratch, and takes naps when she is tired. This repository is a **Windows port** of the macOS app [Mona](https://github.com/himself65/Mona) by Zeyu Zhang ([@himself65](https://github.com/himself65)).
+Mona is a small desktop cat that chases your cursor, enjoys a gentle scratch, and naps when she is tired. This repository is a **Windows port** of the macOS app [Mona](https://github.com/himself65/Mona) by Zeyu Zhang ([@himself65](https://github.com/himself65)).
 
 ![Mona on desktop](docs/Mona.gif)
 
-**Windows 10 or later** · 64-bit · Sprite animations and assets from the original project
-
-## What works on Windows
-
-- Transparent, click-through cat on your desktop (clicks go to the apps underneath)
-- Cursor chasing with the same pursuit feel as the Mac version (sprite atlas renderer)
-- Gentle petting detection (slow strokes near her head, cheek, or back)
-- Nap and bed rest from the tray menu
-- Settings for name, size, visibility, and nap timing
-- System tray control (near the clock)
-
-Some macOS-only features are not in this port yet: Metal rig rendering, menu-bar icon style UI, Accessibility-based UI reactions, scroll-wheel flourishes, treat/yarn studio, multi-Mac handoff, and the full trick gesture map. The Windows build uses the bundled sprite sheets (the same fallback the Mac app uses without Metal).
+**Windows 10 or later** · 64-bit · One portable file, about 12 MB
 
 ## Install on Windows
 
-These steps are written for people who do not code. You only need to download and open a file.
+These steps are written for people who do not code. You only need to download one file.
 
-### Option A: Download a ready-made app (recommended)
+1. Open **https://github.com/amrsorne/Mona-windows/releases**
+2. Click the newest release at the top.
+3. Under **Assets**, download **`Mona-6.0.0.exe`** (one single file, no installer, no setup wizard).
+4. Move it anywhere you like, for example your Desktop or a `Tools` folder. It does not matter where.
+5. Double-click it.
+6. If Windows shows **“Windows protected your PC”**: click **More info**, then **Run anyway**. This appears because the file is new and not signed, which is normal for small indie apps.
+7. Mona appears on your desktop and starts following your mouse.
 
-1. Open your web browser and go to: **https://github.com/amrsorne/Mona-windows/releases**
-2. Click the latest release (the newest title at the top).
-3. Under **Assets**, download the portable **`Mona X.Y.Z.exe`** (numbers match the release version). If an installer is also listed, you can use that for a Start menu shortcut.
-4. If Windows shows **“Windows protected your PC”** (SmartScreen):
-   - Click **More info**
-   - Then click **Run anyway**
-   This appears because the app is new and not yet widely installed; it is normal for indie downloads.
-5. Double-click the file you downloaded. If you used the installer, follow the short setup wizard. If you used the portable `.exe`, Mona starts immediately.
-6. Look at the **bottom-right of your taskbar**, near the clock. You may need to click the **^** arrow to see hidden icons. You should see **Mona**.
-7. Mona appears on your desktop right away. You can close any empty window; she keeps running from the tray.
+To control her, find the **Mona icon near the clock** (bottom-right of the taskbar). You may need to click the small **^** arrow to see hidden icons. **Left-click or right-click** the icon for the menu.
 
-### Option B: Build from source (optional)
+To stop her, choose **Quit Mona** from that menu. To have her start with Windows, press `Win + R`, type `shell:startup`, press Enter, and drop a shortcut to `Mona.exe` into the folder that opens.
 
-For developers with Node.js installed:
-
-```powershell
-cd Mona-windows
-npm install
-npm run start
-```
-
-To produce a Windows installer:
-
-```powershell
-npm run dist
-```
-
-Output appears in the `release` folder.
-
-## How to use Mona
-
-### Tray menu
-
-Right-click the **Mona** icon near the clock (or click it once to open settings):
+## Tray menu
 
 | Menu item | What it does |
 | --- | --- |
-| **Hide / Show Mona** | Turn the cat on or off |
-| **Open Settings** | Change her name and size |
-| **Go to Bed** | She walks to her bed for a rest |
+| **Hide / Show Mona** | Turn the cat on or off without quitting |
+| **Go to Bed** | She walks to her bed and settles down |
 | **Wake Up** | Call her back from bed |
-| **Quit Mona** | Fully exit the app |
+| **Size 56 / 78 / 100 / 128 px** | How big she is on screen |
+| **Nap: Automatic / Never / 30 seconds / 2 minutes** | How soon she naps when you stop moving |
+| **Rest in bed when tired** | Let her walk to bed on her own when her energy runs low |
+| **Bed on left side** | Put her bed in the bottom-left instead of bottom-right |
+| **Quit Mona** | Close the app |
 
-### Play
+Settings are saved to `%APPDATA%\Mona\settings.ini`.
 
-- **Follow the mouse.** Move the pointer and she will chase it, then settle when you pause.
-- **Pet her.** Move the pointer slowly onto her and stroke back and forth without clicking. Stop if she seems annoyed and give her space.
-- **Click near her.** Short clicks can trigger paw poses (experimental on Windows).
-- **Let her nap.** After quiet time she may sit or sleep. Use **Go to Bed** anytime from the tray.
+## Play
 
-## Privacy
+- **Follow the mouse.** Move the pointer and she chases it, then settles when you pause. She keeps a little personal space instead of standing on the cursor.
+- **Pet her.** Move the pointer slowly onto her and stroke back and forth without clicking. Keep going after she has had enough and she walks away.
+- **Click.** Clicks near her get a paw swipe or a pounce.
+- **Let her rest.** After a quiet moment she sits, then naps. When her energy runs low she walks to her bed. Move the pointer over the bed, or use **Wake Up**, to call her back.
 
-Mona runs on your PC. She reads pointer position and mouse button state to animate and react. She does not record your screen, keyboard text, or microphone. Settings are stored locally in your user profile (Electron `electron-store`).
+She is click-through: clicking her passes the click to whatever is underneath, so she never gets in your way.
 
-## Credits and license
+## What is inside
 
-- Original **Mona** concept and artwork pipeline: [himself65/Mona](https://github.com/himself65/Mona)
-- Animation inspiration: [Cat cursor](https://cat-cursor-xi.vercel.app/#sheet) by Bitan Paul ([@bitan_builds](https://x.com/bitan_builds/status/2136065279038029899))
-- Windows port: [amrsorne/Mona-windows](https://github.com/amrsorne/Mona-windows)
+The app is a native Win32 program written in Rust. There is no browser engine and no background service.
 
-This port is released under the MIT License (`LICENSE`). Mona’s graphics and sounds remain part of the upstream Mona project; please respect the original author’s terms when redistributing assets.
+| Piece | How it works |
+| --- | --- |
+| Cat window | A layered window updated with `UpdateLayeredWindow`, so Windows composites one premultiplied bitmap per frame |
+| Animation | The original Mona sprite sheets, decoded once per pose at display size and cached within a 6 MB budget |
+| Behavior | The pursuit, gait, petting, and rest logic from `Motion.swift`, ported to Rust |
+| Input | `GetCursorPos` and `GetAsyncKeyState` polling, no hooks and no injected events |
+| Frame pacing | A high-resolution waitable timer that drops to 15 FPS when she settles and 8 FPS when she sleeps, and skips the compositor entirely when the frame has not changed |
+
+Features that are macOS-only and not in this port: the Metal live rig, Accessibility-based UI reactions, the treat and yarn studio, the trick gesture map, and Mona Across Macs.
+
+## Build from source
+
+You need [Rust](https://rustup.rs). On Windows, Rust also needs a linker: either the **MSVC build tools** (“Desktop development with C++”) or the bundled GNU toolchain (`rustup default stable-x86_64-pc-windows-gnu`).
+
+```powershell
+cd native
+cargo run --release --bin mona
+```
+
+The release binary is `native/target/release/mona.exe` and needs no other files: the sprite sheets are compiled into it.
+
+If you change the artwork in `assets/resources`, re-bake the display-size sheets first:
+
+```powershell
+cd native
+cargo run --release --bin bake -- ../assets/resources ../assets/sheets
+```
 
 ## Publishing a release (repo owner)
 
-Releases are **automated** when you push a version tag. You do not need to run `electron-builder` on your PC unless you want to test locally.
+Releases are automated. Push a version tag and GitHub Actions builds and attaches the portable `.exe`:
 
-1. Bump `"version"` in `package.json` (for example `5.0.2`).
-2. Commit and push to `main`.
-3. Create and push a matching tag (the `v` prefix is required):
+```powershell
+git tag v6.0.1
+git push origin v6.0.1
+```
 
-   ```powershell
-   git tag v5.0.2
-   git push origin v5.0.2
-   ```
+The workflow lives in [.github/workflows/release.yml](.github/workflows/release.yml).
 
-4. GitHub Actions (`.github/workflows/release.yml`) builds the Windows portable `.exe` and attaches it to a new [GitHub Release](https://github.com/amrsorne/Mona-windows/releases).
+## Privacy
 
-To smoke-test before tagging: `npm run pack` (output in `release/`).
+Mona runs on your PC. She reads the pointer position and mouse button state to animate and react. She does not record your screen, your keystrokes, your microphone, or anything you type. Nothing is sent anywhere.
 
 ## Troubleshooting
 
 | Problem | Try this |
 | --- | --- |
-| I do not see Mona | Tray **^** menu → confirm the Mona icon is there → **Show Mona** |
+| I do not see Mona | Click the **^** arrow near the clock, find the Mona icon, choose **Show Mona** |
 | SmartScreen blocked the file | **More info** → **Run anyway**, or build from source |
-| She is too big or small | Tray → **Open Settings** → adjust **Size** → **Save** |
-| Antivirus quarantined the app | Restore from quarantine or build locally with `npm run dist` |
+| She is too big or small | Tray icon → **Size** |
+| She walked off and will not come back | Tray icon → **Wake Up** |
+| She naps too quickly | Tray icon → **Nap: Never** |
+| Antivirus quarantined the app | Restore it, or build locally with `cargo build --release` |
 
-If something else fails, open an issue on GitHub with your Windows version and what you saw on screen.
+## History
+
+An earlier version of this port was built with Electron (version 5.0.1, a 150 MB download). It is kept in this repository under `src/` and `renderer/` for reference. Version 6 replaces it with the native Rust app, which is about 12x smaller and uses a fraction of the CPU and memory.
+
+## Credits and license
+
+- Original **Mona** for macOS: [himself65/Mona](https://github.com/himself65/Mona)
+- Animation inspiration: [Cat cursor](https://cat-cursor-xi.vercel.app/#sheet) by Bitan Paul ([@bitan_builds](https://x.com/bitan_builds/status/2136065279038029899))
+- Windows port: [amrsorne/Mona-windows](https://github.com/amrsorne/Mona-windows)
+
+This port is released under the MIT License (`LICENSE`). Mona's graphics and sounds come from the upstream Mona project; please respect the original author's terms when redistributing them.
