@@ -1,5 +1,7 @@
 # GitLab layout
 
+**Local checkout (this repo):** `E:\Work\~Codings\v4_current\Ideas\project_luna\luna`
+
 Canonical project:
 
 - **Group:** [ameersorne/ideas/ambik-luna](https://gitlab.com/ameersorne/ideas/ambik-luna) (Ambik-Luna subgroup under Ideas)
