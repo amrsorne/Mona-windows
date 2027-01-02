@@ -4,15 +4,42 @@ use windows_sys::Win32::Graphics::Gdi::{
     DIB_RGB_COLORS, HBITMAP, HGDIOBJ,
 };
 use windows_sys::Win32::UI::Shell::{
-    Shell_NotifyIconW, NIF_ICON, NIF_MESSAGE, NIF_TIP, NIM_ADD, NIM_DELETE, NOTIFYICONDATAW,
+    Shell_NotifyIconW, NIF_GUID, NIF_ICON, NIF_MESSAGE, NIF_TIP, NIM_ADD, NIM_DELETE,
+    NIM_SETVERSION, NOTIFYICON_VERSION_4, NOTIFYICONDATAW,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    AppendMenuW, CreateIconIndirect, CreatePopupMenu, DestroyMenu, GetCursorPos,
+    AppendMenuW, CreateIconIndirect, CreatePopupMenu, DestroyMenu, GetCursorPos, PostMessageW,
     SetForegroundWindow, TrackPopupMenu, HICON, ICONINFO, MF_CHECKED, MF_SEPARATOR, MF_STRING,
-    TPM_BOTTOMALIGN, TPM_RETURNCMD, TPM_RIGHTBUTTON,
+    TPM_BOTTOMALIGN, TPM_RETURNCMD, TPM_RIGHTBUTTON, WM_CONTEXTMENU, WM_LBUTTONDOWN, WM_LBUTTONUP,
+    WM_NULL, WM_RBUTTONDOWN, WM_RBUTTONUP, WM_USER,
 };
 
 use super::util::{fill_wide, wide};
+
+/// Stable GUID so Windows replaces one tray icon instead of stacking ghosts.
+const TRAY_GUID: windows_sys::core::GUID = windows_sys::core::GUID {
+    data1: 0x8c4f2a9e,
+    data2: 0x7b3d,
+    data3: 0x4e11,
+    data4: [0x9f, 0x2a, 0x6e, 0x8b, 0x1c, 0x4d, 0x5a, 0x90],
+};
+
+/// Vista+ tray notify: `NIN_SELECT` / `NIN_KEYSELECT` (Win11 often uses these instead of mouse-up).
+const NIN_SELECT: u32 = WM_USER;
+const NIN_KEYSELECT: u32 = WM_USER + 1;
+
+pub fn is_menu_activation(event: u32) -> bool {
+    matches!(
+        event,
+        WM_LBUTTONUP
+            | WM_RBUTTONUP
+            | WM_LBUTTONDOWN
+            | WM_RBUTTONDOWN
+            | WM_CONTEXTMENU
+            | NIN_SELECT
+            | NIN_KEYSELECT
+    )
+}
 
 pub struct MenuItem {
     pub id: u32,
@@ -53,15 +80,13 @@ impl Tray {
     pub fn new(hwnd: HWND, callback: u32, tooltip: &str, bgra: &[u8], side: usize) -> Tray {
         let icon = icon_from_bgra(bgra, side);
         unsafe {
-            let mut data: NOTIFYICONDATAW = std::mem::zeroed();
-            data.cbSize = std::mem::size_of::<NOTIFYICONDATAW>() as u32;
-            data.hWnd = hwnd;
+            let mut data = notify_data(hwnd, callback, icon, tooltip);
+            // Drop stale icons from older builds (same GUID / legacy ID).
+            Shell_NotifyIconW(NIM_DELETE, &data);
             data.uID = 1;
-            data.uFlags = NIF_ICON | NIF_MESSAGE | NIF_TIP;
-            data.uCallbackMessage = callback;
-            data.hIcon = icon;
-            fill_wide(&mut data.szTip, tooltip);
-            Shell_NotifyIconW(NIM_ADD, &data);
+            let _ = Shell_NotifyIconW(NIM_ADD, &data);
+            data.Anonymous.uVersion = NOTIFYICON_VERSION_4;
+            let _ = Shell_NotifyIconW(NIM_SETVERSION, &data);
         }
         Tray { hwnd, icon }
     }
@@ -95,6 +120,7 @@ impl Tray {
                 std::ptr::null(),
             );
             DestroyMenu(menu);
+            PostMessageW(self.hwnd, WM_NULL, 0, 0);
             chosen as u32
         }
     }
@@ -103,13 +129,23 @@ impl Tray {
 impl Drop for Tray {
     fn drop(&mut self) {
         unsafe {
-            let mut data: NOTIFYICONDATAW = std::mem::zeroed();
-            data.cbSize = std::mem::size_of::<NOTIFYICONDATAW>() as u32;
-            data.hWnd = self.hwnd;
-            data.uID = 1;
-            Shell_NotifyIconW(NIM_DELETE, &data);
+            let data = notify_data(self.hwnd, 0, self.icon, "");
+            let _ = Shell_NotifyIconW(NIM_DELETE, &data);
         }
     }
+}
+
+fn notify_data(hwnd: HWND, callback: u32, icon: HICON, tooltip: &str) -> NOTIFYICONDATAW {
+    let mut data: NOTIFYICONDATAW = unsafe { std::mem::zeroed() };
+    data.cbSize = std::mem::size_of::<NOTIFYICONDATAW>() as u32;
+    data.hWnd = hwnd;
+    data.uID = 1;
+    data.uFlags = NIF_ICON | NIF_MESSAGE | NIF_TIP | NIF_GUID;
+    data.uCallbackMessage = callback;
+    data.hIcon = icon;
+    data.guidItem = TRAY_GUID;
+    fill_wide(&mut data.szTip, tooltip);
+    data
 }
 
 /// Builds the tray icon from an already decoded sprite frame.

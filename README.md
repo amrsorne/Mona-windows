@@ -12,7 +12,7 @@ These steps are written for people who do not code. You only need to download on
 
 1. Open **https://github.com/amrsorne/Luna-windows/releases**
 2. Click the newest release at the top.
-3. Under **Assets**, download **`Luna-6.1.0.exe`** (one single file, no installer, no setup wizard).
+3. Under **Assets**, download **`Luna-6.1.1.exe`** (or the newest `Luna-*.exe` on the latest release) (one single file, no installer, no setup wizard).
 4. Move it anywhere you like, for example your Desktop or a `Tools` folder. It does not matter where.
 5. Double-click it.
 6. If Windows shows **"Windows protected your PC"**: click **More info**, then **Run anyway**. This appears because the file is new and not signed, which is normal for small indie apps.

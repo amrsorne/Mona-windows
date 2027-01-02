@@ -2,8 +2,8 @@ use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
 use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     CreateWindowExW, DefWindowProcW, DestroyWindow, PostQuitMessage, RegisterClassW, ShowWindow,
-    CW_USEDEFAULT, HWND_TOPMOST, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SW_HIDE, SW_SHOWNA,
-    WNDCLASSW, WS_EX_LAYERED, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_EX_TOPMOST,
+    CW_USEDEFAULT, HWND_MESSAGE, HWND_TOPMOST, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SW_HIDE,
+    SW_SHOWNA, WNDCLASSW, WS_EX_LAYERED, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_EX_TOPMOST,
     WS_EX_TRANSPARENT, WS_POPUP,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::SetWindowPos;
@@ -66,20 +66,20 @@ pub fn create_cat_window() -> HWND {
     }
 }
 
-/// Hidden owner window that receives tray callbacks and menu commands.
+/// Message-only window that receives shell notification callbacks.
 pub fn create_owner_window() -> HWND {
     let name = register("LunaTrayOwner");
     unsafe {
         CreateWindowExW(
-            WS_EX_TOOLWINDOW,
+            0,
             name.as_ptr(),
             wide("Luna").as_ptr(),
-            WS_POPUP,
             0,
             0,
             0,
             0,
-            std::ptr::null_mut(),
+            0,
+            HWND_MESSAGE,
             std::ptr::null_mut(),
             GetModuleHandleW(std::ptr::null()),
             std::ptr::null(),

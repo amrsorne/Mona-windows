@@ -2,8 +2,7 @@ use std::path::PathBuf;
 
 use windows_sys::Win32::Foundation::HWND;
 use windows_sys::Win32::UI::WindowsAndMessaging::{
-    DispatchMessageW, PeekMessageW, TranslateMessage, MSG, PM_REMOVE, WM_LBUTTONUP, WM_QUIT,
-    WM_RBUTTONUP,
+    DispatchMessageW, PeekMessageW, TranslateMessage, MSG, PM_REMOVE, WM_QUIT,
 };
 
 use crate::brand::{ABOUT, APP_NAME};
@@ -255,9 +254,9 @@ impl App {
                     self.running = false;
                     return;
                 }
-                if msg.message == WM_TRAY {
+                if msg.message == WM_TRAY && msg.hwnd == self.owner {
                     let event = (msg.lParam as u32) & 0xFFFF;
-                    if event == WM_RBUTTONUP || event == WM_LBUTTONUP {
+                    if crate::win::tray::is_menu_activation(event) {
                         let items = self.menu();
                         let chosen = self.tray.popup(&items);
                         if chosen != 0 {
