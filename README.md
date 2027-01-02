@@ -10,7 +10,7 @@
 
 These steps are written for people who do not code. You only need to download one file.
 
-1. Open **https://github.com/amrsorne/Mona-windows/releases**
+1. Open **https://github.com/amrsorne/Luna-windows/releases**
 2. Click the newest release at the top.
 3. Under **Assets**, download **`Luna-6.1.0.exe`** (one single file, no installer, no setup wizard).
 4. Move it anywhere you like, for example your Desktop or a `Tools` folder. It does not matter where.
@@ -116,6 +116,6 @@ An earlier version of this port was built with Electron (version 5.0.1, a 150 MB
 
 - Original **Mona** for macOS: [himself65/Mona](https://github.com/himself65/Mona) by Zeyu Zhang ([@himself65](https://github.com/himself65))
 - Animation inspiration: [Cat cursor](https://cat-cursor-xi.vercel.app/#sheet) by Bitan Paul ([@bitan_builds](https://x.com/bitan_builds/status/2136065279038029899))
-- Windows port **Luna**: [amrsorne/Mona-windows](https://github.com/amrsorne/Mona-windows)
+- Windows port **Luna**: [amrsorne/Luna-windows](https://github.com/amrsorne/Luna-windows) · [GitLab mirror](https://gitlab.com/ameersorne/ideas/ambik/luna)
 
 This port is released under the MIT License (`LICENSE`). Mona's graphics and sounds come from the upstream Mona project; please respect the original author's terms when redistributing them.

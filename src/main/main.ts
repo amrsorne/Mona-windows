@@ -189,7 +189,7 @@ app.whenReady().then(() => {
     return readSettings();
   });
   ipcMain.handle("app:openReadme", () => {
-    shell.openExternal("https://github.com/amrsorne/Mona-windows#install-on-windows");
+    shell.openExternal("https://github.com/amrsorne/Luna-windows#install-on-windows");
   });
 
   createCatWindow();
