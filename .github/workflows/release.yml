@@ -20,16 +20,16 @@ jobs:
         with:
           workspaces: native
 
-      - name: Build Mona
+      - name: Build Luna
         working-directory: native
-        run: cargo build --release --bin mona
+        run: cargo build --release --bin luna
 
       - name: Name the portable build
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force release | Out-Null
           $version = "${{ github.ref_name }}".TrimStart("v")
-          Copy-Item native/target/release/mona.exe "release/Mona-$version.exe"
+          Copy-Item native/target/release/luna.exe "release/Luna-$version.exe"
 
       - uses: softprops/action-gh-release@v2
         with:

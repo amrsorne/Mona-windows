@@ -1,8 +1,8 @@
-# Mona for Windows
+# Luna for Windows
 
-Mona is a small desktop cat that chases your cursor, enjoys a gentle scratch, and naps when she is tired. This repository is a **Windows port** of the macOS app [Mona](https://github.com/himself65/Mona) by Zeyu Zhang ([@himself65](https://github.com/himself65)).
+**Luna** is a small desktop cat that chases your cursor, enjoys a gentle scratch, and naps when she is tired. This repository is the **Windows port** of [**Mona**](https://github.com/himself65/Mona) for macOS by Zeyu Zhang ([@himself65](https://github.com/himself65)). Luna keeps Mona's sprites and behavior; the Windows build uses the **Luna** name and icon.
 
-![Mona on desktop](docs/Mona.gif)
+![Luna on desktop](docs/Mona.gif)
 
 **Windows 10 or later** · 64-bit · One portable file, about 12 MB
 
@@ -12,30 +12,33 @@ These steps are written for people who do not code. You only need to download on
 
 1. Open **https://github.com/amrsorne/Mona-windows/releases**
 2. Click the newest release at the top.
-3. Under **Assets**, download **`Mona-6.0.0.exe`** (one single file, no installer, no setup wizard).
+3. Under **Assets**, download **`Luna-6.1.0.exe`** (one single file, no installer, no setup wizard).
 4. Move it anywhere you like, for example your Desktop or a `Tools` folder. It does not matter where.
 5. Double-click it.
-6. If Windows shows **“Windows protected your PC”**: click **More info**, then **Run anyway**. This appears because the file is new and not signed, which is normal for small indie apps.
-7. Mona appears on your desktop and starts following your mouse.
+6. If Windows shows **"Windows protected your PC"**: click **More info**, then **Run anyway**. This appears because the file is new and not signed, which is normal for small indie apps.
+7. Luna appears on your desktop and starts following your mouse.
 
-To control her, find the **Mona icon near the clock** (bottom-right of the taskbar). You may need to click the small **^** arrow to see hidden icons. **Left-click or right-click** the icon for the menu.
+To control her, find the **Luna icon near the clock** (bottom-right of the taskbar). You may need to click the small **^** arrow to see hidden icons. **Left-click or right-click** the icon for the menu.
 
-To stop her, choose **Quit Mona** from that menu. To have her start with Windows, press `Win + R`, type `shell:startup`, press Enter, and drop a shortcut to `Mona.exe` into the folder that opens.
+To stop her, choose **Quit Luna** from that menu. To have her start with Windows, press `Win + R`, type `shell:startup`, press Enter, and drop a shortcut to `Luna.exe` into the folder that opens.
 
 ## Tray menu
 
 | Menu item | What it does |
 | --- | --- |
-| **Hide / Show Mona** | Turn the cat on or off without quitting |
+| **Hide / Show Luna** | Turn the cat on or off without quitting |
 | **Go to Bed** | She walks to her bed and settles down |
 | **Wake Up** | Call her back from bed |
 | **Size 56 / 78 / 100 / 128 px** | How big she is on screen |
 | **Nap: Automatic / Never / 30 seconds / 2 minutes** | How soon she naps when you stop moving |
+| **Show on: All monitors** | Follow your mouse on any display |
+| **Show on: Monitor 1, 2, …** | Only appear on that display; hidden when the pointer is elsewhere (handy for gaming on another screen) |
 | **Rest in bed when tired** | Let her walk to bed on her own when her energy runs low |
 | **Bed on left side** | Put her bed in the bottom-left instead of bottom-right |
-| **Quit Mona** | Close the app |
+| **About Luna & credits** | Mona's upstream authors and links |
+| **Quit Luna** | Close the app |
 
-Settings are saved to `%APPDATA%\Mona\settings.ini`.
+Settings are saved to `%APPDATA%\Luna\settings.ini`. If you upgraded from an older **Mona** build, your previous `%APPDATA%\Mona\settings.ini` is read once and copied into the Luna folder.
 
 ## Play
 
@@ -62,14 +65,14 @@ Features that are macOS-only and not in this port: the Metal live rig, Accessibi
 
 ## Build from source
 
-You need [Rust](https://rustup.rs). On Windows, Rust also needs a linker: either the **MSVC build tools** (“Desktop development with C++”) or the bundled GNU toolchain (`rustup default stable-x86_64-pc-windows-gnu`).
+You need [Rust](https://rustup.rs). On Windows, Rust also needs a linker: either the **MSVC build tools** ("Desktop development with C++") or the bundled GNU toolchain (`rustup default stable-x86_64-pc-windows-gnu`).
 
 ```powershell
 cd native
-cargo run --release --bin mona
+cargo run --release --bin luna
 ```
 
-The release binary is `native/target/release/mona.exe` and needs no other files: the sprite sheets are compiled into it.
+The release binary is `native/target/release/luna.exe` and needs no other files: the sprite sheets are compiled into it.
 
 If you change the artwork in `assets/resources`, re-bake the display-size sheets first:
 
@@ -83,25 +86,26 @@ cargo run --release --bin bake -- ../assets/resources ../assets/sheets
 Releases are automated. Push a version tag and GitHub Actions builds and attaches the portable `.exe`:
 
 ```powershell
-git tag v6.0.1
-git push origin v6.0.1
+git tag v6.1.0
+git push origin v6.1.0
 ```
 
 The workflow lives in [.github/workflows/release.yml](.github/workflows/release.yml).
 
 ## Privacy
 
-Mona runs on your PC. She reads the pointer position and mouse button state to animate and react. She does not record your screen, your keystrokes, your microphone, or anything you type. Nothing is sent anywhere.
+Luna runs on your PC. She reads the pointer position and mouse button state to animate and react. She does not record your screen, your keystrokes, your microphone, or anything you type. Nothing is sent anywhere.
 
 ## Troubleshooting
 
 | Problem | Try this |
 | --- | --- |
-| I do not see Mona | Click the **^** arrow near the clock, find the Mona icon, choose **Show Mona** |
+| I do not see Luna | Click the **^** arrow near the clock, find the Luna icon, choose **Show Luna** |
 | SmartScreen blocked the file | **More info** → **Run anyway**, or build from source |
 | She is too big or small | Tray icon → **Size** |
 | She walked off and will not come back | Tray icon → **Wake Up** |
 | She naps too quickly | Tray icon → **Nap: Never** |
+| Game on one monitor, cat on another | Tray icon → **Show on: Monitor …** |
 | Antivirus quarantined the app | Restore it, or build locally with `cargo build --release` |
 
 ## History
@@ -110,8 +114,8 @@ An earlier version of this port was built with Electron (version 5.0.1, a 150 MB
 
 ## Credits and license
 
-- Original **Mona** for macOS: [himself65/Mona](https://github.com/himself65/Mona)
+- Original **Mona** for macOS: [himself65/Mona](https://github.com/himself65/Mona) by Zeyu Zhang ([@himself65](https://github.com/himself65))
 - Animation inspiration: [Cat cursor](https://cat-cursor-xi.vercel.app/#sheet) by Bitan Paul ([@bitan_builds](https://x.com/bitan_builds/status/2136065279038029899))
-- Windows port: [amrsorne/Mona-windows](https://github.com/amrsorne/Mona-windows)
+- Windows port **Luna**: [amrsorne/Mona-windows](https://github.com/amrsorne/Mona-windows)
 
 This port is released under the MIT License (`LICENSE`). Mona's graphics and sounds come from the upstream Mona project; please respect the original author's terms when redistributing them.

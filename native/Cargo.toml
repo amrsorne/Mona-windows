@@ -1,17 +1,20 @@
 [package]
-name = "mona"
-version = "6.0.0"
+name = "luna"
+version = "6.1.0"
 edition = "2021"
-description = "Mona desktop cat for Windows (native)"
+description = "Luna desktop cat for Windows (native port of Mona)"
 license = "MIT"
 
 [[bin]]
-name = "mona"
+name = "luna"
 path = "src/main.rs"
 
 [[bin]]
 name = "bake"
 path = "src/bin/bake.rs"
+
+[build-dependencies]
+winres = "0.1"
 
 [dependencies]
 png = "0.17"

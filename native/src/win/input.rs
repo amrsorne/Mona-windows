@@ -36,7 +36,7 @@ pub fn buttons() -> u32 {
     mask
 }
 
-/// Work area of the monitor under the pointer, so Mona stays off the taskbar.
+/// Work area of the monitor under the pointer, so Luna stays off the taskbar.
 pub fn work_area(at: Point) -> Rect {
     unsafe {
         let monitor = MonitorFromPoint(

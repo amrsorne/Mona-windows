@@ -1,8 +1,22 @@
 use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 
-/// Embeds the baked sprite sheets so Mona ships as a single portable file.
+/// Embeds sprite sheets and optional Luna.ico for a single portable file.
 fn main() {
+    #[cfg(windows)]
+    {
+        let icon = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap()).join("Luna.ico");
+        if icon.exists() {
+            let mut res = winres::WindowsResource::new();
+            res.set_icon(icon.to_str().unwrap());
+            res.set("FileDescription", "Luna desktop cat");
+            res.set("ProductName", "Luna");
+            res.set("LegalCopyright", "MIT; sprites from Mona (himself65/Mona)");
+            if let Err(err) = res.compile() {
+                eprintln!("winres: {err}");
+            }
+        }
+    }
     let manifest = PathBuf::from(std::env::var("CARGO_MANIFEST_DIR").unwrap());
     let sheets = manifest.join("..").join("assets").join("sheets");
     let out = PathBuf::from(std::env::var("OUT_DIR").unwrap()).join("sheets.rs");

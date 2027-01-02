@@ -42,13 +42,13 @@ fn register(class: &str) -> Vec<u16> {
 /// Transparent, click-through, always-on-top sprite surface. It never takes
 /// focus and is not shown in the taskbar or Alt-Tab.
 pub fn create_cat_window() -> HWND {
-    let name = register("MonaCatSurface");
+    let name = register("LunaCatSurface");
     unsafe {
         let hwnd = CreateWindowExW(
             WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_TOPMOST | WS_EX_TOOLWINDOW
                 | WS_EX_NOACTIVATE,
             name.as_ptr(),
-            wide("Mona").as_ptr(),
+            wide("Luna").as_ptr(),
             WS_POPUP,
             CW_USEDEFAULT,
             CW_USEDEFAULT,
@@ -68,12 +68,12 @@ pub fn create_cat_window() -> HWND {
 
 /// Hidden owner window that receives tray callbacks and menu commands.
 pub fn create_owner_window() -> HWND {
-    let name = register("MonaTrayOwner");
+    let name = register("LunaTrayOwner");
     unsafe {
         CreateWindowExW(
             WS_EX_TOOLWINDOW,
             name.as_ptr(),
-            wide("Mona").as_ptr(),
+            wide("Luna").as_ptr(),
             WS_POPUP,
             0,
             0,
