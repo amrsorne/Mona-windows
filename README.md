@@ -116,6 +116,6 @@ An earlier version of this port was built with Electron (version 5.0.1, a 150 MB
 
 - Original **Mona** for macOS: [himself65/Mona](https://github.com/himself65/Mona) by Zeyu Zhang ([@himself65](https://github.com/himself65))
 - Animation inspiration: [Cat cursor](https://cat-cursor-xi.vercel.app/#sheet) by Bitan Paul ([@bitan_builds](https://x.com/bitan_builds/status/2136065279038029899))
-- Windows port **Luna**: [amrsorne/Luna-windows](https://github.com/amrsorne/Luna-windows) · [GitLab mirror](https://gitlab.com/ameersorne/ideas/ambik/luna)
+- Windows port **Luna**: [amrsorne/Luna-windows](https://github.com/amrsorne/Luna-windows) · [GitLab (Ambik-Luna)](https://gitlab.com/ameersorne/ideas/ambik-luna/luna)
 
 This port is released under the MIT License (`LICENSE`). Mona's graphics and sounds come from the upstream Mona project; please respect the original author's terms when redistributing them.

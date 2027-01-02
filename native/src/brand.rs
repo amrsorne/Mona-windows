@@ -10,4 +10,4 @@ Animation sheet inspiration: Cat cursor by Bitan Paul\r\n\
 https://cat-cursor-xi.vercel.app/#sheet\r\n\
 \r\n\
 Windows port: https://github.com/amrsorne/Luna-windows\r\n\
-GitLab: https://gitlab.com/ameersorne/ideas/ambik/luna";
+GitLab: https://gitlab.com/ameersorne/ideas/ambik-luna/luna";
